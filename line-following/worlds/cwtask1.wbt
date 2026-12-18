@@ -1,0 +1,55 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puckGroundSensors.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5657073240121607 0.5657074208621545 0.5999586131896844 2.0608193644660333
+  position -5.900870986221638e-07 0.1520280557568602 4.084271860252836
+}
+WoodenBox {
+  translation -0.26 0.09 0.05
+  size 0.1 0.1 0.1
+}
+PointLight {
+  attenuation 0 0 1
+  intensity 3
+  location 0 0 1
+}
+RectangleArena {
+  name "FIRA arena"
+  floorSize 2.2 1.8
+  floorTileSize 2.2 1.8
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../circuit_line_lab1.jpg"
+      ]
+      repeatS FALSE
+      repeatT FALSE
+      filtering 1
+    }
+    roughness 1
+    metalness 0
+  }
+  wallThickness 0.025
+  wallHeight 0.05
+}
+Background {
+  skyColor [
+    0.4 0.7 1
+  ]
+}
+E-puck {
+  translation 0.64 -0.81 0
+  rotation 0 0 1 1.5708
+  controller "e-puck_line_task1"
+  groundSensorsSlot [
+    E-puckGroundSensors {
+    }
+  ]
+}

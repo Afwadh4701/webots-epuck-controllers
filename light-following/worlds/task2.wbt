@@ -1,0 +1,86 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puckGroundSensors.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5520901037720177 0.5597342039182244 0.6179758395609283 2.022197081510021
+  position -0.03941513116059636 -0.343479614169734 3.59730985837601
+}
+RectangleArena {
+  name "FIRA arena"
+  floorSize 2.2 1.8
+  floorTileSize 2.2 1.8
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../floor_texture_lab2.png"
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+  wallThickness 0.025
+  wallHeight 0.05
+}
+DEF Light SpotLight {
+  attenuation 0 0 2
+  beamWidth 0.3
+  cutOffAngle 0.4
+  direction -0.7 -0.7 -0.5
+  intensity 10
+  location 1.2 1 0.2
+}
+DEF LightSupervisor Robot {
+  translation 0.35 0.2 0
+  rotation 0 1 0 0
+  children [
+    Receiver {
+      channel 1
+    }
+    Display {
+      width 200
+      height 100
+    }
+  ]
+  name "Supervisor"
+  controller "supervisor_task2"
+  supervisor TRUE
+}
+DEF Controller E-puck {
+  translation 0.120465 0.00263481 -0.00142188
+  rotation -0.007737630652084712 0.008599770724741109 0.9999330842688294 -0.10545530717958584
+  controller "e-puck_light_task2"
+  groundSensorsSlot [
+    E-puckGroundSensors {
+    }
+  ]
+}
+Background {
+  skyColor [
+    0.4 0.7 1
+  ]
+}
+WoodenBox {
+  translation 0.52 0 0
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation 0.19 0.53 0
+  name "wooden box(1)"
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation 0.08 -0.57 0
+  name "wooden box(2)"
+  size 0.1 0.1 0.1
+}
+WoodenBox {
+  translation -0.28 0 0
+  name "wooden box(3)"
+  size 0.1 0.1 0.1
+}
