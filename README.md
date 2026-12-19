@@ -27,6 +27,8 @@ The curves use controlled example inputs. The [fitness function](evolutionary-co
 
 These tasks used different environments. The recordings describe controller behaviour and do not establish a head-to-head success rate. [See the measurements and limitations](docs/notes.md#recordings).
 
+[View all three original experiment plots](docs/original/README.md) for line tracking, light following and wheel control. The captions correct the original time and distance labels.
+
 ## Reproduce the figures
 
 Run these commands from the repository root in a Python environment. The offline checks used Python 3.12, NumPy 2.3.5 and Matplotlib 3.10.8.
