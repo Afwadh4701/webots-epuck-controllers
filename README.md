@@ -1,5 +1,7 @@
 # Teaching an e-puck to steer around obstacles
 
+**[Explore the controller behaviour](https://afwadh4701.github.io/#project/webots)**
+
 **Intelligent Robotics · Heriot-Watt University Dubai · Team project**  
 Python · Webots · NumPy · Behaviour-based robotics · Evolutionary robotics
 
@@ -28,6 +30,12 @@ The curves use controlled example inputs. The [fitness function](evolutionary-co
 These tasks used different environments. The recordings describe controller behaviour and do not establish a head-to-head success rate. [See the measurements and limitations](docs/notes.md#recordings).
 
 [View all three original experiment plots](docs/original/README.md) for line tracking, light following and wheel control. The captions correct the original time and distance labels.
+
+## Read the log alongside the controller
+
+In [line.csv](data/line.csv), follow the `State_ID` column from 2 to 0. Those transitions mark the two returns from wall following to line tracking. The [recording notes](docs/notes.md#recordings) explain the units and the limits of the proximity readings.
+
+For my work on evolutionary control, start with [step_reward](evolutionary-control/controllers/epuck_starter/fitness.py). The function uses the centre ground reading, nearby obstacles and the difference between the two wheel outputs. It belongs to the evolutionary experiment, separate from the line log.
 
 ## Reproduce the figures
 
